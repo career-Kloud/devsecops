@@ -1,0 +1,39 @@
+name: Build and publish image
+on:
+  workflow_dispatch:
+    inputs:
+      image_tag:
+        description: Immutable image tag (prefer commit SHA)
+        required: true
+        type: string
+permissions:
+  contents: read
+  id-token: write
+  packages: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    environment: dev
+    steps:
+      - uses: actions/checkout@v4
+      - name: Azure login using OIDC
+        uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+      - name: ACR login
+        run: az acr login --name "${{ vars.ACR_NAME }}"
+      - name: Build and push
+        run: |
+          IMAGE="${{ vars.ACR_LOGIN_SERVER }}/portfolio-api:${{ inputs.image_tag }}"
+          docker build -f apps/portfolio-api/Dockerfile -t "$IMAGE" .
+          docker push "$IMAGE"
+      - name: Install Cosign
+        uses: sigstore/cosign-installer@v3
+      - name: Sign image using GitHub OIDC keyless signing
+        env:
+          COSIGN_EXPERIMENTAL: "1"
+        run: |
+          IMAGE="${{ vars.ACR_LOGIN_SERVER }}/portfolio-api:${{ inputs.image_tag }}"
+          cosign sign --yes "$IMAGE"
