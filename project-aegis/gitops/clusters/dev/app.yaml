@@ -1,0 +1,17 @@
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: aegis-portfolio
+  namespace: flux-system
+spec:
+  interval: 5m
+  path: ./gitops/apps/dev
+  prune: true
+  sourceRef:
+    kind: GitRepository
+    name: project-aegis
+  healthChecks:
+    - apiVersion: apps/v1
+      kind: Deployment
+      name: portfolio-api-portfolio-api
+      namespace: aegis-dev

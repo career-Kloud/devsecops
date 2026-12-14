@@ -1,0 +1,22 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: portfolio-api
+spec:
+  interval: 5m
+  chart:
+    spec:
+      chart: ./deploy/helm/portfolio-api
+      sourceRef:
+        kind: GitRepository
+        name: project-aegis
+        namespace: flux-system
+  values:
+    replicaCount: 2
+    image:
+      repository: CHANGE-ME.azurecr.io/portfolio-api
+      tag: "1.0.0"
+    env:
+      APP_ENV: dev
+      APP_DATABASE_URL: sqlite:////tmp/aegis.db
+      OTEL_ENABLED: "false"

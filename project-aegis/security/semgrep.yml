@@ -1,0 +1,10 @@
+rules:
+  - id: python-no-hardcoded-secret
+    patterns:
+      - pattern: $KEY = "$VALUE"
+      - metavariable-regex:
+          metavariable: $KEY
+          regex: (?i).*(password|secret|api_key|token).*
+    message: Potential hardcoded secret. Use a managed secret store.
+    languages: [python]
+    severity: ERROR

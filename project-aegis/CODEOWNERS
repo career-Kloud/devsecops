@@ -1,0 +1,4 @@
+* @platform-engineering
+/infrastructure/ @cloud-platform
+/security/ @application-security
+/agents/ @ai-platform

@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "project-aegis"
+version = "1.0.0"
+description = "AI-first enterprise DevSecOps reference platform"
+requires-python = ">=3.12"
+dependencies = [
+  "fastapi>=0.115,<1",
+  "uvicorn[standard]>=0.30,<1",
+  "pydantic>=2.9,<3",
+  "sqlalchemy>=2.0,<3",
+  "opentelemetry-api>=1.27,<2",
+  "opentelemetry-sdk>=1.27,<2",
+  "opentelemetry-exporter-otlp-proto-grpc>=1.27,<2",
+  "opentelemetry-instrumentation-fastapi>=0.48b0",
+  "mcp>=1.0,<2"
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<9", "httpx>=0.27,<1", "ruff>=0.7,<1", "coverage>=7,<8"]
+
+[tool.setuptools.packages.find]
+where = ["apps", "agents"]
+include = ["aegis_api*", "aegis_agents*", "aegis_mcp*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "apps/portfolio-api/tests", "agents/tests"]
+pythonpath = ["apps/portfolio-api/src", "agents"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"

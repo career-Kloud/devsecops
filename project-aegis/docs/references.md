@@ -1,0 +1,24 @@
+# Official reference materials
+
+- Terraform language: https://developer.hashicorp.com/terraform/language
+- Terraform tests: https://developer.hashicorp.com/terraform/language/tests
+- AzureRM provider: https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs
+- AKS: https://learn.microsoft.com/azure/aks/
+- AKS workload identity: https://learn.microsoft.com/azure/aks/workload-identity-overview
+- Kubernetes security: https://kubernetes.io/docs/concepts/security/
+- Helm: https://helm.sh/docs/
+- Flux: https://fluxcd.io/flux/
+- GitHub Actions security: https://docs.github.com/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions
+- JFrog documentation: https://jfrog.com/help/
+- Trivy: https://trivy.dev/latest/
+- Checkov: https://www.checkov.io/
+- Syft: https://github.com/anchore/syft
+- Cosign: https://docs.sigstore.dev/cosign/
+- OPA: https://www.openpolicyagent.org/docs/latest/
+- MCP: https://modelcontextprotocol.io/docs/
+- FastAPI: https://fastapi.tiangolo.com/
+- Pytest: https://docs.pytest.org/
+- OpenTelemetry: https://opentelemetry.io/docs/
+- Prometheus: https://prometheus.io/docs/
+- Grafana: https://grafana.com/docs/
+- DORA: https://dora.dev/
