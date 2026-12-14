@@ -1,6 +1,6 @@
 # File inventory
 
-Generated files: 108
+total files: 108
 
 - `.env.example`
 - `.github/workflows/ci.yml`
